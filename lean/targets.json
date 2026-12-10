@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-020645-9647-LiUncuFiniteAndrewsGordonCompanion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let \\(n,k,i\\) be integers with \\(n\\ge 0\\), \\(k\\ge 5\\), and \\(1\\le i<k\\). Set \\(\\alpha_{ij}=\\max\\{j-i+1,0\\}\\), \\(P=2k+1\\), and \\(C=2k-2i+1\\). For integer indices \\(a,b\\), let \\(G_q(a,b)\\) be the Gaussian binomial polynomial\n\n\\[\nG_q(a,b)=\n\\begin{cases}\n\\dfrac{(q;q)_a}{(q;q)_b(q;q)_{a-b}}, & 0\\le b\\le a,\\\\\n0, & \\text{otherwise},\n\\end{cases}\n\\qquad (q;q)_m=\\prod_{s=1}^{m}(1-q^s).\n\\]\n\nLet \\(G_q^{\\prime}(a,b)=1\\) when \\(b=0\\), and \\(G_q^{\\prime}(a,b)=G_q(a,b)\\) otherwise. Prove the following identity in \\(\\mathbb Z[q]\\).\n\n\\[\n\\begin{aligned}\n&\\sum_{n_1\\ge\\cdots\\ge n_{k-1}\\ge n_k=0}\n q^{\\sum_{j=1}^{k-1}n_j^2+\\sum_{j=i}^{k-1}n_j}\n \\prod_{j=1}^{k-1}G_q^{\\prime}\\!\\left(\n   2n-2\\sum_{\\ell=1}^{j-1}n_\\ell-n_j-n_{j+1}-2\\alpha_{ij},\\\n   n_j-n_{j+1}\\right)\\\\\n&\\qquad=\\sum_{r\\in\\mathbb Z}(-1)^r q^{r(Pr+C)/2}\n G_q\\!\\left(2n,\\ n-\\frac{Pr}{2}+C\\frac{(-1)^r-1}{4}\\right).\n\\end{aligned}\n\\]",
+          "title": "Li–Uncu finite Andrews–Gordon companion identity (Conjecture 1.3)",
+          "value": "The identity gives a finite companion to Foda–Quano’s polynomial refinement of the Andrews–Gordon identities. Its primed Gaussian factors give a termwise nonnegative representation of the alternating polynomial in equation (1.5)."
+        },
+        "zh": {
+          "statement": "设 \\(n,k,i\\) 为整数，满足 \\(n\\ge 0\\)、\\(k\\ge 5\\) 和 \\(1\\le i<k\\)。令 \\(\\alpha_{ij}=\\max\\{j-i+1,0\\}\\)、\\(P=2k+1\\)、\\(C=2k-2i+1\\)。对整数指标 \\(a,b\\)，高斯二项式多项式 \\(G_q(a,b)\\) 定义如下。\n\n\\[\nG_q(a,b)=\n\\begin{cases}\n\\dfrac{(q;q)_a}{(q;q)_b(q;q)_{a-b}}, & 0\\le b\\le a,\\\\\n0, & \\text{其他情形},\n\\end{cases}\n\\qquad (q;q)_m=\\prod_{s=1}^{m}(1-q^s).\n\\]\n\n当 \\(b=0\\) 时，令 \\(G_q^{\\prime}(a,b)=1\\)，其余情形令 \\(G_q^{\\prime}(a,b)=G_q(a,b)\\)。证明下列恒等式在 \\(\\mathbb Z[q]\\) 中成立。\n\n\\[\n\\begin{aligned}\n&\\sum_{n_1\\ge\\cdots\\ge n_{k-1}\\ge n_k=0}\n q^{\\sum_{j=1}^{k-1}n_j^2+\\sum_{j=i}^{k-1}n_j}\n \\prod_{j=1}^{k-1}G_q^{\\prime}\\!\\left(\n   2n-2\\sum_{\\ell=1}^{j-1}n_\\ell-n_j-n_{j+1}-2\\alpha_{ij},\\\n   n_j-n_{j+1}\\right)\\\\\n&\\qquad=\\sum_{r\\in\\mathbb Z}(-1)^r q^{r(Pr+C)/2}\n G_q\\!\\left(2n,\\ n-\\frac{Pr}{2}+C\\frac{(-1)^r-1}{4}\\right).\n\\end{aligned}\n\\]",
+          "title": "Li–Uncu 有限 Andrews–Gordon 伴随恒等式（猜想 1.3）",
+          "value": "该恒等式为 Foda–Quano 的 Andrews–Gordon 多项式细化给出一个有限伴随式。含加撇高斯二项式的多重和逐项具有非负系数，因而给出式 (1.5) 中交错和的非负表示。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Runqiao Li",
+          "Ali K. Uncu"
+        ],
+        "locator": "arXiv:2501.19272v1, Section 1, Conjecture 1.3, equation (1.5), printed p. 3.",
+        "path": "README.md",
+        "prior_credit": "Li and Uncu record the cases k = 2, 3, 4 in Theorem 1.4 and identify the diagonal i = k with the Foda–Quano refinement in Theorem 1.2. The TrureTuring contributors establish the full conjectured range in D5.S3.Combinatorics.CylindricPartition.LiUncu.result.",
+        "revision": "5756a7edd0c9977c0401f5c57f6dc895d1d207b5",
+        "sha256": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df"
+      },
+      "state": "preparing",
+      "target_digest": "c92d83f0cfded2fcb597b0c02dfb4218be7add238a09e522dded545d322e6646"
+    }
+  }
 }
