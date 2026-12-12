@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The domain includes n equal to zero, k equal to five, and each permitted endpoint for i.",
+      "clause": "parameters",
+      "conclusion": "Every triple in this domain is required to satisfy the polynomial equality in the body of the target.",
+      "definitions": "Natural number binders are equivalent to the displayed integer binders under the nonnegative and positive bounds.",
+      "dependencies": "The binder conversion needs only the standard identification of nonnegative integers with natural numbers.",
+      "hypotheses": "The three explicit Lean implications retain the lower limits on k and i and the strict upper limit on i.",
+      "nonvacuity": "Zero for n, five for k and one for i give an admissible triple and the entire unbounded range is retained.",
+      "quantifiers": "The paper quantifies over integer parameters n, k and i with exactly the displayed bounds.",
+      "scope_and_credit": "The bounds are those of Li and Uncu’s Conjecture One Point Three, across its full originally requested parameter range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shift is zero at j equal to i minus one and equals one at j equal to i.",
+      "clause": "shifts",
+      "conclusion": "The upper Gaussian index on the left uses twice this shift. The right summand uses both odd parameters from the frozen statement.",
+      "definitions": "The shift is the maximum of zero and j minus i plus one in the integers, so subtraction precedes clipping.",
+      "dependencies": "The Gaussian arguments use integer arithmetic, and the two right side parameters are expanded directly in the right summand.",
+      "hypotheses": "The same fixed formula applies above and below i. The parameters on the right are the displayed odd linear expressions in k and i.",
+      "nonvacuity": "The product includes the index i throughout the conjectured domain, so the nonzero shift can affect a factor.",
+      "quantifiers": "The left shift is used at each product index from one through k minus one for every admissible i.",
+      "scope_and_credit": "The shift is the authors’ definition from their introduction. The names for the right side parameters abbreviate their original expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty q-Pochhammer product and the ordinary Gaussian at zero upper and lower indices are both one. A negative upper index gives zero in the ordinary version.",
+      "clause": "ordinary-gaussian",
+      "conclusion": "The integer Gaussian helper provides the polynomial in the alternating summand and the ordinary branch of the primed factor.",
+      "definitions": "The finite q-Pochhammer quotient agrees with the polynomial given by the q-Pascal recurrence on its valid range.",
+      "dependencies": "The quotient satisfies q-Pascal by the finite product identity. Its same boundary data and recurrence determine the polynomial represented in Lean.",
+      "hypotheses": "Valid quotient indices obey the two weak bounds on the lower index. Negative integer indices give zero and the natural recursion gives zero above the upper index.",
+      "nonvacuity": "The recurrence has unit boundary values, and the right summand at the zero index retains an ordinary Gaussian polynomial.",
+      "quantifiers": "The ordinary Gaussian is defined for all integer upper and lower indices, including the out of range cases.",
+      "scope_and_credit": "The ordinary Gaussian convention and the q-Pascal recurrence are from Section Two of the original paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a negative upper index and zero lower index the primed factor is one and the ordinary factor is zero.",
+      "clause": "primed-gaussian",
+      "conclusion": "The left product uses the primed helper, so equal adjacent entries always give a factor of one.",
+      "definitions": "The primed helper returns one at lower index zero and otherwise invokes the ordinary integer helper.",
+      "dependencies": "For nonnegative upper index the ordinary Gaussian already equals one at lower index zero, making the equivalent piecewise definition valid.",
+      "hypotheses": "No positivity test on the upper index is imposed in the lower index zero branch, in agreement with the exception in the paper.",
+      "nonvacuity": "The all-zero tuple uses this convention in every factor, including those whose shifted upper index is negative.",
+      "quantifiers": "The primed convention applies for every integer upper index whenever the lower index is zero.",
+      "scope_and_credit": "Li and Uncu explicitly use the primed convention in their conjecture and define it in Section Two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the first product index the prefix is empty. The last product index accesses the terminal zero through the out-of-range entry branch.",
+      "clause": "multiple-sum",
+      "conclusion": "The upper Gaussian argument subtracts twice the strict prefix sum, both adjacent entries and twice the shift. The lower argument is the adjacent difference.",
+      "definitions": "The entry accessor converts one-based manuscript indices to Lean indices, and the exponent contains both the full square sum and the linear tail.",
+      "dependencies": "No omitted tuple contributes. At the first strict decrease of a tuple with maximum exceeding n, the positive lower index exceeds its upper index.",
+      "hypotheses": "Monotonicity is an explicit filter. The natural exponent equals the integer expression because its entries and their squares are nonnegative.",
+      "nonvacuity": "The all-zero tuple passes the filter for every parameter triple and contributes the unit polynomial to the multiple sum.",
+      "quantifiers": "The sum runs over weakly decreasing integer tuples ending with a zero entry and allows every value of each remaining entry from zero through n after zero-term truncation.",
+      "scope_and_credit": "This is the multiple-sum side of Li and Uncu’s equation One Point Five with the same doubled shift and primed product.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r equal to zero the exponent is zero and the lower index is n. Negative odd integers use the same negative sign and parity correction as positive odd integers.",
+      "clause": "alternating-sum",
+      "conclusion": "The monomial has the prescribed alternating sign and exponent, and multiplies the ordinary Gaussian with upper index twice n and the manuscript’s parity-adjusted lower index.",
+      "definitions": "The parity branch calculates zero for even indices and minus one for odd indices. Absolute value preserves the parity that determines the sign.",
+      "dependencies": "The right side relies on integer parity, exact division by two and the vanishing of the ordinary Gaussian outside its allowed range.",
+      "hypotheses": "Both numerators for the half-integer-looking expressions are even. The exponent is nonnegative because the positive odd shift is strictly less than the positive odd period.",
+      "nonvacuity": "The interval always contains the zero index, whose Gaussian has a valid lower index. At n equal to zero it is the sole nonzero summand.",
+      "quantifiers": "The original right side ranges over all signed integers, with a finite closed interval retaining every nonzero summand.",
+      "scope_and_credit": "The alternating side is the right member of the conjectured equation, including its original sign and parity correction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero tuple and zero integer are included. In-range summands with a Gaussian outside its support may still vanish.",
+      "clause": "finite-support",
+      "conclusion": "The finite enumerations sum precisely the two polynomials given by the manuscript’s sums over the larger index sets.",
+      "definitions": "The finite tuple type permits all entries up to n, and the right index set is the inclusive interval from negative n minus one to n plus one.",
+      "dependencies": "On the left the first strict descent yields a positive lower index larger than its upper index. On the right the parity-adjusted index leaves its interval whenever the integer index exceeds the stated absolute bound.",
+      "hypotheses": "The truncations are consequences of the Gaussian zero conventions and the stated parameter bounds, so the universal binder has no added assumptions.",
+      "nonvacuity": "At n equal to zero the left all-zero tuple and right zero index both contribute one, so the support encodings retain the base case.",
+      "quantifiers": "Both support statements hold for every admissible parameter triple, for all decreasing tuples and all integer alternating indices.",
+      "scope_and_credit": "The support bounds justify how the frozen target represents the paper’s sums and do not narrow the original domain of the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equality includes n equal to zero and both allowable endpoints for i, while the previously known diagonal is outside the stated range.",
+      "clause": "polynomial-equality",
+      "conclusion": "The target puts the multiple sum on the left and the alternating polynomial on the right and asserts their equality for the whole range.",
+      "definitions": "The two terms are polynomials over the integers with the paper’s formal q represented by the distinguished indeterminate.",
+      "dependencies": "The target needs the specified Mathlib polynomial, finite function and integer interval definitions. The pinned upstream proof is a separate citation.",
+      "hypotheses": "The target uses exactly the conjecture’s parameter bounds, with nonnegativity of n supplied by its type.",
+      "nonvacuity": "The domain is inhabited and contains arbitrarily large n and k. Neither side is replaced by a vacuous or coefficientwise assertion.",
+      "quantifiers": "The equality is asserted for each admissible triple and is an identity in the single formal indeterminate.",
+      "scope_and_credit": "Li and Uncu proposed this exact equality in their 2025 preprint. The later Trureturing declaration proves the same proposition in the affirmative direction.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b31969084d3a482ca144a56e8c031d4c2cb01e8a8d42e3fe4ff9f24392e15d3c",
+  "repository": "lean4human/L4H-20261210-020645-9647-LiUncuFiniteAndrewsGordonCompanion",
+  "reviewer_operation": "site-review-0a3WTwL17DtX0HEEvBjWLsCp-mhvAEixuzbWNWlPIic",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for all parameters and their bounds, both Gaussian conventions and the shift, every factor and exponent on the multiple-sum side, the sign and parity adjustment on the alternating side, the finite support reductions, and the equality in the integer polynomial ring. These cover the full conjecture in the original version-one paper by Li and Uncu.",
+  "source_digest": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df",
+  "target_id": "proposition"
+}
