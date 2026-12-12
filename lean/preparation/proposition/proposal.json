@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let \\(n,k,i\\) be integers with \\(n\\ge 0\\), \\(k\\ge 5\\), and \\(1\\le i<k\\).",
+      "id": "parameters",
+      "lean_fragment": "  ∀ n k i : ℕ, 5 ≤ k → 1 ≤ i → i < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set \\(\\alpha_{ij}=\\max\\{j-i+1,0\\}\\), \\(P=2k+1\\), and \\(C=2k-2i+1\\).",
+      "id": "shifts",
+      "lean_fragment": "def LiUncuCompanion.alpha (i j : ℕ) : ℤ := max ((j : ℤ) - i + 1) 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For integer indices \\(a,b\\), let \\(G_q(a,b)\\) be the Gaussian binomial polynomial\n\n\\[\nG_q(a,b)=\n\\begin{cases}\n\\dfrac{(q;q)_a}{(q;q)_b(q;q)_{a-b}}, & 0\\le b\\le a,\\\\\n0, & \\text{otherwise},\n\\end{cases}\n\\qquad (q;q)_m=\\prod_{s=1}^{m}(1-q^s).\n\\]",
+      "id": "ordinary-gaussian",
+      "lean_fragment": "/-- The Gaussian binomial `[a ; b]_q`, by the q-Pascal recurrence\n    `[a+1 ; b+1] = [a ; b+1] + q^{a-b} [a ; b]`. It vanishes for `b > a`. -/\nnoncomputable def LiUncuCompanion.gauss : ℕ → ℕ → ℤ[X]\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | a + 1, b + 1 => LiUncuCompanion.gauss a (b + 1) + X ^ (a - b) * LiUncuCompanion.gauss a b\n\n/-- `[a ; b]_q` for integer arguments. It is zero when `a < 0` or `b < 0`. -/\nnoncomputable def LiUncuCompanion.gaussInt (a b : ℤ) : ℤ[X] :=\n  if a < 0 ∨ b < 0 then 0 else LiUncuCompanion.gauss a.toNat b.toNat",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let \\(G_q^{\\prime}(a,b)=1\\) when \\(b=0\\), and \\(G_q^{\\prime}(a,b)=G_q(a,b)\\) otherwise.",
+      "id": "primed-gaussian",
+      "lean_fragment": "/-- The primed Gaussian binomial satisfies `[a ; 0]'_q = 1` for every integer `a`. -/\nnoncomputable def LiUncuCompanion.gaussPrime (a b : ℤ) : ℤ[X] :=\n  if b = 0 then 1 else LiUncuCompanion.gaussInt a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\sum_{n_1\\ge\\cdots\\ge n_{k-1}\\ge n_k=0}\n q^{\\sum_{j=1}^{k-1}n_j^2+\\sum_{j=i}^{k-1}n_j}\n \\prod_{j=1}^{k-1}G_q^{\\prime}\\!\\left(\n   2n-2\\sum_{\\ell=1}^{j-1}n_\\ell-n_j-n_{j+1}-2\\alpha_{ij},\\\n   n_j-n_{j+1}\\right)\\\\",
+      "id": "multiple-sum",
+      "lean_fragment": "/-- The entry `n_j` (`1 ≤ j ≤ k - 1`) of a tuple `v`, and `n_j = 0` otherwise. -/\ndef LiUncuCompanion.entry {k n : ℕ} (v : Fin (k - 1) → Fin (n + 1)) (j : ℕ) : ℤ :=\n  if h : 1 ≤ j ∧ j ≤ k - 1 then ((v ⟨j - 1, by omega⟩ : ℕ) : ℤ) else 0\n\n/-- The summand of the left side for a tuple `n₁ ≥ ⋯ ≥ n_{k-1}` with values at most `n`. -/\nnoncomputable def LiUncuCompanion.leftTerm (n k i : ℕ) (v : Fin (k - 1) → Fin (n + 1)) : ℤ[X] :=\n  X ^ ((∑ j ∈ Finset.Icc 1 (k - 1), LiUncuCompanion.entry v j ^ 2 +\n    ∑ j ∈ Finset.Icc i (k - 1), LiUncuCompanion.entry v j).toNat) *\n    ∏ j ∈ Finset.Icc 1 (k - 1),\n      LiUncuCompanion.gaussPrime\n        (2 * n - 2 * ∑ l ∈ Finset.Ico 1 j, LiUncuCompanion.entry v l\n          - LiUncuCompanion.entry v j - LiUncuCompanion.entry v (j + 1)\n          - 2 * LiUncuCompanion.alpha i j)\n        (LiUncuCompanion.entry v j - LiUncuCompanion.entry v (j + 1))\n\n/-- The left side of (1.5). -/\nnoncomputable def LiUncuCompanion.lhs (n k i : ℕ) : ℤ[X] :=\n  ∑ v ∈ (Finset.univ : Finset (Fin (k - 1) → Fin (n + 1))).filter\n      (fun v => ∀ a b : Fin (k - 1), a ≤ b → v b ≤ v a),\n    LiUncuCompanion.leftTerm n k i v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "&\\qquad=\\sum_{r\\in\\mathbb Z}(-1)^r q^{r(Pr+C)/2}\n G_q\\!\\left(2n,\\ n-\\frac{Pr}{2}+C\\frac{(-1)^r-1}{4}\\right).",
+      "id": "alternating-sum",
+      "lean_fragment": "/-- The summand of the right side of (1.5) for an integer `r`. -/\nnoncomputable def LiUncuCompanion.rightTerm (n k i : ℕ) (r : ℤ) : ℤ[X] :=\n  let parity : ℤ := if Even r then 0 else -1\n  (-1) ^ r.natAbs * X ^ ((r * ((2 * k + 1) * r + 2 * k - 2 * i + 1)) / 2).toNat *\n    LiUncuCompanion.gaussInt (2 * n)\n      ((2 * n - (2 * k + 1) * r + (2 * k - 2 * i + 1) * parity) / 2)\n\n/-- The right side of (1.5). -/\nnoncomputable def LiUncuCompanion.rhs (n k i : ℕ) : ℤ[X] :=\n  ∑ r ∈ Finset.Icc (-(n + 1 : ℤ)) (n + 1), LiUncuCompanion.rightTerm n k i r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The variable \\(q\\) is formal, and \\((q;q)_0=1\\). The left sum ranges over weakly decreasing integer tuples with \\(n_k=0\\), and an empty inner sum is zero. The lower index on the right is \\(n-Pr/2\\) for even \\(r\\) and \\(n-(Pr+C)/2\\) for odd \\(r\\), so it is integral in both cases. Every exponent of \\(q\\) in the summands is a nonnegative integer. Nonzero summands lie within \\(n_1\\le n\\) on the left and \\(|r|\\le n+1\\) on the right.",
+      "id": "finite-support",
+      "lean_fragment": "noncomputable def LiUncuCompanion.lhs (n k i : ℕ) : ℤ[X] :=\n  ∑ v ∈ (Finset.univ : Finset (Fin (k - 1) → Fin (n + 1))).filter\n      (fun v => ∀ a b : Fin (k - 1), a ≤ b → v b ≤ v a),\n    LiUncuCompanion.leftTerm n k i v\n\n/-- The summand of the right side of (1.5) for an integer `r`. -/\nnoncomputable def LiUncuCompanion.rightTerm (n k i : ℕ) (r : ℤ) : ℤ[X] :=\n  let parity : ℤ := if Even r then 0 else -1\n  (-1) ^ r.natAbs * X ^ ((r * ((2 * k + 1) * r + 2 * k - 2 * i + 1)) / 2).toNat *\n    LiUncuCompanion.gaussInt (2 * n)\n      ((2 * n - (2 * k + 1) * r + (2 * k - 2 * i + 1) * parity) / 2)\n\n/-- The right side of (1.5). -/\nnoncomputable def LiUncuCompanion.rhs (n k i : ℕ) : ℤ[X] :=\n  ∑ r ∈ Finset.Icc (-(n + 1 : ℤ)) (n + 1), LiUncuCompanion.rightTerm n k i r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the following identity in \\(\\mathbb Z[q]\\).\n\n\\[\n\\begin{aligned}\n&\\sum_{n_1\\ge\\cdots\\ge n_{k-1}\\ge n_k=0}\n q^{\\sum_{j=1}^{k-1}n_j^2+\\sum_{j=i}^{k-1}n_j}\n \\prod_{j=1}^{k-1}G_q^{\\prime}\\!\\left(\n   2n-2\\sum_{\\ell=1}^{j-1}n_\\ell-n_j-n_{j+1}-2\\alpha_{ij},\\\n   n_j-n_{j+1}\\right)\\\\\n&\\qquad=\\sum_{r\\in\\mathbb Z}(-1)^r q^{r(Pr+C)/2}\n G_q\\!\\left(2n,\\ n-\\frac{Pr}{2}+C\\frac{(-1)^r-1}{4}\\right).\n\\end{aligned}\n\\]",
+      "id": "polynomial-equality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ n k i : ℕ, 5 ≤ k → 1 ≤ i → i < k →\n    LiUncuCompanion.lhs n k i = LiUncuCompanion.rhs n k i",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5756a7edd0c9977c0401f5c57f6dc895d1d207b5",
+  "reading": {
+    "en": {
+      "contribution": "The target formalizes the full conjectured range as equality of integer polynomials. It retains the primed Gaussian convention and uses finite index sets that include every nonzero summand.",
+      "credit": "Runqiao Li and Ali K. Uncu posed the conjecture in their 2025 preprint. They recorded the cases at levels two, three and four and identified the diagonal case with Foda and Quano’s refinement. Trureturing contributors later formalized a proof for the full conjectured range.",
+      "motivation": "The conjecture gives a finite companion to Foda and Quano’s polynomial refinement of the Andrews–Gordon identities. The multiple sum expresses the alternating polynomial as a sum of polynomials with nonnegative coefficients.",
+      "statement": "Let \\(n,k,i\\) be integers with \\(n\\ge 0\\), \\(k\\ge 5\\), and \\(1\\le i<k\\). Set \\(\\alpha_{ij}=\\max\\{j-i+1,0\\}\\), \\(P=2k+1\\), and \\(C=2k-2i+1\\). For integer indices \\(a,b\\), let \\(G_q(a,b)\\) be the Gaussian binomial polynomial\n\n\\[\nG_q(a,b)=\n\\begin{cases}\n\\dfrac{(q;q)_a}{(q;q)_b(q;q)_{a-b}}, & 0\\le b\\le a,\\\\\n0, & \\text{otherwise},\n\\end{cases}\n\\qquad (q;q)_m=\\prod_{s=1}^{m}(1-q^s).\n\\]\n\nLet \\(G_q^{\\prime}(a,b)=1\\) when \\(b=0\\), and \\(G_q^{\\prime}(a,b)=G_q(a,b)\\) otherwise. Prove the following identity in \\(\\mathbb Z[q]\\).\n\n\\[\n\\begin{aligned}\n&\\sum_{n_1\\ge\\cdots\\ge n_{k-1}\\ge n_k=0}\n q^{\\sum_{j=1}^{k-1}n_j^2+\\sum_{j=i}^{k-1}n_j}\n \\prod_{j=1}^{k-1}G_q^{\\prime}\\!\\left(\n   2n-2\\sum_{\\ell=1}^{j-1}n_\\ell-n_j-n_{j+1}-2\\alpha_{ij},\\\n   n_j-n_{j+1}\\right)\\\\\n&\\qquad=\\sum_{r\\in\\mathbb Z}(-1)^r q^{r(Pr+C)/2}\n G_q\\!\\left(2n,\\ n-\\frac{Pr}{2}+C\\frac{(-1)^r-1}{4}\\right).\n\\end{aligned}\n\\]",
+      "title": "Li–Uncu finite Andrews–Gordon companion identity (Conjecture 1.3)"
+    },
+    "zh": {
+      "contribution": "这个 Lean 目标将猜想的完整参数范围形式化为整数系数多项式的等式。它保留加撇高斯二项式的约定，并用包含全部非零项的有限指标集表示两个和式。",
+      "credit": "Runqiao Li 和 Ali K. Uncu 在二〇二五年的预印本提出这个猜想，给出第二、第三和第四层的情形，并指出对角情形与 Foda 和 Quano 的细化一致。Trureturing 贡献者后来形式化证明了猜想的完整范围。",
+      "motivation": "这个猜想为 Foda 和 Quano 对 Andrews–Gordon 恒等式的多项式细化给出有限伴随式。多重和把交错多项式表示为若干系数非负的多项式之和。",
+      "statement": "设 \\(n,k,i\\) 为整数，满足 \\(n\\ge 0\\)、\\(k\\ge 5\\) 和 \\(1\\le i<k\\)。令 \\(\\alpha_{ij}=\\max\\{j-i+1,0\\}\\)、\\(P=2k+1\\)、\\(C=2k-2i+1\\)。对整数指标 \\(a,b\\)，高斯二项式多项式 \\(G_q(a,b)\\) 定义如下。\n\n\\[\nG_q(a,b)=\n\\begin{cases}\n\\dfrac{(q;q)_a}{(q;q)_b(q;q)_{a-b}}, & 0\\le b\\le a,\\\\\n0, & \\text{其他情形},\n\\end{cases}\n\\qquad (q;q)_m=\\prod_{s=1}^{m}(1-q^s).\n\\]\n\n当 \\(b=0\\) 时，令 \\(G_q^{\\prime}(a,b)=1\\)，其余情形令 \\(G_q^{\\prime}(a,b)=G_q(a,b)\\)。证明下列恒等式在 \\(\\mathbb Z[q]\\) 中成立。\n\n\\[\n\\begin{aligned}\n&\\sum_{n_1\\ge\\cdots\\ge n_{k-1}\\ge n_k=0}\n q^{\\sum_{j=1}^{k-1}n_j^2+\\sum_{j=i}^{k-1}n_j}\n \\prod_{j=1}^{k-1}G_q^{\\prime}\\!\\left(\n   2n-2\\sum_{\\ell=1}^{j-1}n_\\ell-n_j-n_{j+1}-2\\alpha_{ij},\\\n   n_j-n_{j+1}\\right)\\\\\n&\\qquad=\\sum_{r\\in\\mathbb Z}(-1)^r q^{r(Pr+C)/2}\n G_q\\!\\left(2n,\\ n-\\frac{Pr}{2}+C\\frac{(-1)^r-1}{4}\\right).\n\\end{aligned}\n\\]",
+      "title": "Li–Uncu 有限 Andrews–Gordon 伴随恒等式（猜想 1.3）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-020645-9647-LiUncuFiniteAndrewsGordonCompanion",
+  "review_scope": {
+    "boundary_cases": "The ordinary Gaussian vanishes outside its allowable indices. The primed Gaussian is one at lower index zero for all upper indices. The initial prefix is empty and the last tuple entry is zero.",
+    "correspondence": {
+      "conclusion": "For each admissible triple the multiple sum of primed Gaussian products equals the alternating sum of ordinary Gaussian polynomials.",
+      "correspondence": "The finite encodings remove only summands that vanish. The even and odd formulas for the lower index implement the parity correction in the paper.",
+      "definitions": "The integer polynomial ring, Gaussian recurrence, primed boundary rule, prefix sums and integer parity implement the objects in the paper.",
+      "hypotheses": "The natural number binders and the explicit bounds on k and i encode the entire stated integer domain.",
+      "reviewer": "site-review-0a3WTwL17DtX0HEEvBjWLsCp-mhvAEixuzbWNWlPIic",
+      "scope": "The target covers the complete original conjecture, including all nonnegative n. The original authors identify the excluded diagonal with the Foda and Quano refinement and give the lower levels in a separate theorem.",
+      "source_statement": "The primary source is Li and Uncu’s version-one preprint, Conjecture One Point Three on printed page three. It states the finite companion identity called equation One Point Five."
+    },
+    "dependencies": "The target uses the frozen Mathlib polynomial, finite function and integer interval definitions. Its source reading uses q-Pascal and the paper’s primed Gaussian convention. The positive solution cites a separate pinned upstream declaration.",
+    "domains": "The three outer variables are natural numbers under the displayed bounds. Gaussian arguments and the alternating index are integers, and the values are polynomials with integer coefficients.",
+    "nonvacuity": "The domain contains the triple with n zero, k five and i one. At n zero the all-zero tuple and the zero alternating index each give the unit polynomial.",
+    "preparer": "site-publication-5756a7edd0c9977c0401f5c57f6dc895d1d207b5",
+    "reviewer": "site-review-0a3WTwL17DtX0HEEvBjWLsCp-mhvAEixuzbWNWlPIic",
+    "source_sha256": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df",
+    "target_digest": "c92d83f0cfded2fcb597b0c02dfb4218be7add238a09e522dded545d322e6646"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Runqiao Li",
+      "Ali K. Uncu"
+    ],
+    "locator": "arXiv:2501.19272v1, Section 1, Conjecture 1.3, equation (1.5), printed p. 3.",
+    "path": "README.md",
+    "prior_credit": "Li and Uncu record the cases k = 2, 3, 4 in Theorem 1.4 and identify the diagonal i = k with the Foda–Quano refinement in Theorem 1.2. The TrureTuring contributors establish the full conjectured range in D5.S3.Combinatorics.CylindricPartition.LiUncu.result.",
+    "revision": "5756a7edd0c9977c0401f5c57f6dc895d1d207b5",
+    "sha256": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df"
+  },
+  "source_digest": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df",
+  "sources": {
+    "README.md": {
+      "sha256": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Int.Interval\n\nopen Polynomial\n\n/- Li and Uncu, arXiv:2501.19272v1, p. 3, Conjecture 1.3, equation (1.5). -/\n\n/-- The Gaussian binomial `[a ; b]_q`, by the q-Pascal recurrence\n    `[a+1 ; b+1] = [a ; b+1] + q^{a-b} [a ; b]`. It vanishes for `b > a`. -/\nnoncomputable def LiUncuCompanion.gauss : ℕ → ℕ → ℤ[X]\n  | _, 0 => 1\n  | 0, _ + 1 => 0\n  | a + 1, b + 1 => LiUncuCompanion.gauss a (b + 1) + X ^ (a - b) * LiUncuCompanion.gauss a b\n\n/-- `[a ; b]_q` for integer arguments. It is zero when `a < 0` or `b < 0`. -/\nnoncomputable def LiUncuCompanion.gaussInt (a b : ℤ) : ℤ[X] :=\n  if a < 0 ∨ b < 0 then 0 else LiUncuCompanion.gauss a.toNat b.toNat\n\n/-- The primed Gaussian binomial satisfies `[a ; 0]'_q = 1` for every integer `a`. -/\nnoncomputable def LiUncuCompanion.gaussPrime (a b : ℤ) : ℤ[X] :=\n  if b = 0 then 1 else LiUncuCompanion.gaussInt a b\n\n/-- `α_{ij} = max(j - i + 1, 0)`. -/\ndef LiUncuCompanion.alpha (i j : ℕ) : ℤ := max ((j : ℤ) - i + 1) 0\n\n/-- The entry `n_j` (`1 ≤ j ≤ k - 1`) of a tuple `v`, and `n_j = 0` otherwise. -/\ndef LiUncuCompanion.entry {k n : ℕ} (v : Fin (k - 1) → Fin (n + 1)) (j : ℕ) : ℤ :=\n  if h : 1 ≤ j ∧ j ≤ k - 1 then ((v ⟨j - 1, by omega⟩ : ℕ) : ℤ) else 0\n\n/-- The summand of the left side for a tuple `n₁ ≥ ⋯ ≥ n_{k-1}` with values at most `n`. -/\nnoncomputable def LiUncuCompanion.leftTerm (n k i : ℕ) (v : Fin (k - 1) → Fin (n + 1)) : ℤ[X] :=\n  X ^ ((∑ j ∈ Finset.Icc 1 (k - 1), LiUncuCompanion.entry v j ^ 2 +\n    ∑ j ∈ Finset.Icc i (k - 1), LiUncuCompanion.entry v j).toNat) *\n    ∏ j ∈ Finset.Icc 1 (k - 1),\n      LiUncuCompanion.gaussPrime\n        (2 * n - 2 * ∑ l ∈ Finset.Ico 1 j, LiUncuCompanion.entry v l\n          - LiUncuCompanion.entry v j - LiUncuCompanion.entry v (j + 1)\n          - 2 * LiUncuCompanion.alpha i j)\n        (LiUncuCompanion.entry v j - LiUncuCompanion.entry v (j + 1))\n\n/-- The left side of (1.5). -/\nnoncomputable def LiUncuCompanion.lhs (n k i : ℕ) : ℤ[X] :=\n  ∑ v ∈ (Finset.univ : Finset (Fin (k - 1) → Fin (n + 1))).filter\n      (fun v => ∀ a b : Fin (k - 1), a ≤ b → v b ≤ v a),\n    LiUncuCompanion.leftTerm n k i v\n\n/-- The summand of the right side of (1.5) for an integer `r`. -/\nnoncomputable def LiUncuCompanion.rightTerm (n k i : ℕ) (r : ℤ) : ℤ[X] :=\n  let parity : ℤ := if Even r then 0 else -1\n  (-1) ^ r.natAbs * X ^ ((r * ((2 * k + 1) * r + 2 * k - 2 * i + 1)) / 2).toNat *\n    LiUncuCompanion.gaussInt (2 * n)\n      ((2 * n - (2 * k + 1) * r + (2 * k - 2 * i + 1) * parity) / 2)\n\n/-- The right side of (1.5). -/\nnoncomputable def LiUncuCompanion.rhs (n k i : ℕ) : ℤ[X] :=\n  ∑ r ∈ Finset.Icc (-(n + 1 : ℤ)) (n + 1), LiUncuCompanion.rightTerm n k i r\n\n/-- Conjecture 1.3 asserts equation (1.5) for every `n ≥ 0`, `k ≥ 5` and `1 ≤ i < k`. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n k i : ℕ, 5 ≤ k → 1 ≤ i → i < k →\n    LiUncuCompanion.lhs n k i = LiUncuCompanion.rhs n k i\n",
+    "state": "preparing",
+    "target_digest": "c92d83f0cfded2fcb597b0c02dfb4218be7add238a09e522dded545d322e6646"
+  },
+  "target_id": "proposition"
+}
