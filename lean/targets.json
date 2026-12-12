@@ -24,6 +24,30 @@
           "value": "该恒等式为 Foda–Quano 的 Andrews–Gordon 多项式细化给出一个有限伴随式。含加撇高斯二项式的多重和逐项具有非负系数，因而给出式 (1.5) 中交错和的非负表示。"
         }
       },
+      "review": {
+        "boundary_cases": "The ordinary Gaussian vanishes outside its allowable indices. The primed Gaussian is one at lower index zero for all upper indices. The initial prefix is empty and the last tuple entry is zero.",
+        "correspondence": {
+          "conclusion": "For each admissible triple the multiple sum of primed Gaussian products equals the alternating sum of ordinary Gaussian polynomials.",
+          "correspondence": "The finite encodings remove only summands that vanish. The even and odd formulas for the lower index implement the parity correction in the paper.",
+          "definitions": "The integer polynomial ring, Gaussian recurrence, primed boundary rule, prefix sums and integer parity implement the objects in the paper.",
+          "hypotheses": "The natural number binders and the explicit bounds on k and i encode the entire stated integer domain.",
+          "reviewer": "site-review-0a3WTwL17DtX0HEEvBjWLsCp-mhvAEixuzbWNWlPIic",
+          "scope": "The target covers the complete original conjecture, including all nonnegative n. The original authors identify the excluded diagonal with the Foda and Quano refinement and give the lower levels in a separate theorem.",
+          "source_statement": "The primary source is Li and Uncu’s version-one preprint, Conjecture One Point Three on printed page three. It states the finite companion identity called equation One Point Five."
+        },
+        "dependencies": "The target uses the frozen Mathlib polynomial, finite function and integer interval definitions. Its source reading uses q-Pascal and the paper’s primed Gaussian convention. The positive solution cites a separate pinned upstream declaration.",
+        "domains": "The three outer variables are natural numbers under the displayed bounds. Gaussian arguments and the alternating index are integers, and the values are polynomials with integer coefficients.",
+        "evidence": {
+          "audit_sha256": "facfdc4d1407efc21246d431175625f3511775dd68d6d4fde01796bc9f1267d0",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b31969084d3a482ca144a56e8c031d4c2cb01e8a8d42e3fe4ff9f24392e15d3c"
+        },
+        "nonvacuity": "The domain contains the triple with n zero, k five and i one. At n zero the all-zero tuple and the zero alternating index each give the unit polynomial.",
+        "preparer": "site-publication-5756a7edd0c9977c0401f5c57f6dc895d1d207b5",
+        "reviewer": "site-review-0a3WTwL17DtX0HEEvBjWLsCp-mhvAEixuzbWNWlPIic",
+        "source_sha256": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df",
+        "target_digest": "c92d83f0cfded2fcb597b0c02dfb4218be7add238a09e522dded545d322e6646"
+      },
       "source": {
         "authors": [
           "Runqiao Li",
@@ -35,7 +59,7 @@
         "revision": "5756a7edd0c9977c0401f5c57f6dc895d1d207b5",
         "sha256": "2aa36f40aa50fbaf5cffdbd17a371dfc5720271d39910c00891ba8745ee783df"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c92d83f0cfded2fcb597b0c02dfb4218be7add238a09e522dded545d322e6646"
     }
   }
